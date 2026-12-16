@@ -8,11 +8,12 @@ use Illuminate\Contracts\Config\Repository;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\ServiceProvider;
 use OrganiseYou\LlmGatewayLaravel\Catalogue\Catalogue;
+use OrganiseYou\LlmGatewayLaravel\Console\CheckConnectionCommand;
 use OrganiseYou\LlmGatewayLaravel\Redaction\NoRedaction;
 use OrganiseYou\LlmGatewayLaravel\Redaction\RedactsSecrets;
 
 /**
- * Wires the package: the config, the catalogue, LlmGateways, the default redactor. Binds no
+ * Wires the package: the config, the catalogue, LlmGateways, the default redactor and the check command. Binds no
  * outbound rule: that is the application's, and without one no gateway is built. Nothing here is a singleton that
  * holds what one call learned: the catalogue and the config are built anew on every resolve.
  */
@@ -45,6 +46,8 @@ final class LlmGatewayServiceProvider extends ServiceProvider
             $this->publishes([
                 dirname(__DIR__) . '/config/llm-gateway.php' => $this->app->configPath('llm-gateway.php'),
             ], 'llm-gateway-config');
+
+            $this->commands([CheckConnectionCommand::class]);
         }
     }
 
