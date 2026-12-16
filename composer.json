@@ -1,0 +1,77 @@
+{
+    "name": "organiseyou/llm-gateway-laravel",
+    "description": "The Laravel bridge to organiseyou/llm-gateway: the provider catalogue, a gateway built from config over Laravel's HTTP client, and the tools around it.",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "llm",
+        "ai",
+        "gateway",
+        "laravel"
+    ],
+    "require": {
+        "php": "^8.4",
+        "guzzlehttp/guzzle": "^7.8.2",
+        "illuminate/console": "^12.0",
+        "illuminate/contracts": "^12.0",
+        "illuminate/http": "^12.0",
+        "illuminate/support": "^12.0",
+        "illuminate/validation": "^12.0",
+        "organiseyou/llm-gateway": "^0.1"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.24",
+        "orchestra/testbench": "^10.0",
+        "pestphp/pest": "^4.0",
+        "pestphp/pest-plugin-laravel": "^4.0",
+        "phpstan/phpstan": "^2.1"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "OrganiseYou\\LlmGatewayLaravel\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OrganiseYou\\LlmGatewayLaravel\\Tests\\": "tests/",
+            "OrganiseYou\\LlmGateway\\Tests\\": "vendor/organiseyou/llm-gateway/tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "OrganiseYou\\LlmGatewayLaravel\\LlmGatewayServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "platform": {
+            "php": "8.4.0"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "check": [
+            "@style:check",
+            "@stan",
+            "@test"
+        ],
+        "stan": "phpstan analyse --no-progress --memory-limit=2G",
+        "style": "pint",
+        "style:check": "pint --test",
+        "test": "pest"
+    },
+    "scripts-descriptions": {
+        "check": "Code style check, PHPStan and the tests: run once per task, before the commit.",
+        "stan": "PHPStan level 8, with Larastan.",
+        "style": "Pint, fixes the code style.",
+        "style:check": "Pint, as CI checks it.",
+        "test": "Pest: the whole suite, without network."
+    }
+}
