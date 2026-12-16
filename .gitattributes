@@ -10,3 +10,4 @@
 /phpunit.xml.dist export-ignore
 /pint.json export-ignore
 /CLAUDE.md export-ignore
+/tests export-ignore

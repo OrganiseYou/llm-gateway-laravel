@@ -1,0 +1,5 @@
+title = "llm-gateway-laravel"
+
+# The default gitleaks rules. The tests use made-up keys only, written so that no rule takes them for a real one.
+[extend]
+useDefault = true

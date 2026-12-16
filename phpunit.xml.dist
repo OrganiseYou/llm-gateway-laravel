@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         cacheDirectory=".phpunit.cache"
+         colors="true"
+         failOnWarning="true"
+         failOnRisky="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+>
+    <testsuites>
+        <testsuite name="Catalogue">
+            <directory>tests/Catalogue</directory>
+        </testsuite>
+        <testsuite name="Contract">
+            <!-- The library's shared test set, run on every catalogue entry with the library's own fixtures. -->
+            <directory>tests/Contract</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+        <testsuite name="Architecture">
+            <directory>tests/Architecture</directory>
+        </testsuite>
+    </testsuites>
+    <php>
+        <!-- The shared test set of the library prints whole exception traces with their arguments in its leak tests. -->
+        <ini name="memory_limit" value="1G"/>
+        <!-- The leak tests of the shared test set search traces with the arguments of every call in them; a php.ini
+             for production leaves those out. Set here so the suite sees the same on every machine. -->
+        <ini name="zend.exception_ignore_args" value="0"/>
+        <ini name="zend.exception_string_param_max_len" value="15"/>
+    </php>
+    <source>
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
+</phpunit>
