@@ -17,7 +17,7 @@
         "illuminate/http": "^12.0",
         "illuminate/support": "^12.0",
         "illuminate/validation": "^12.0",
-        "organiseyou/llm-gateway": "^0.1"
+        "organiseyou/llm-gateway": "^0.2"
     },
     "require-dev": {
         "larastan/larastan": "^3.0",

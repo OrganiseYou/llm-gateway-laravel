@@ -31,6 +31,7 @@ final readonly class MistralEu implements Definition
         'tool_result_name' => true,
         'reasoning_carrier' => 'content_entries',
         'stream_usage' => 'unasked',
+        'single_tool_call' => 'native',
     ];
 
     public static function preset(): Preset

@@ -6,7 +6,10 @@ All notable changes to this package are written here. The format follows
 
 ## [Unreleased]
 
-The first version, on `organiseyou/llm-gateway` ^0.1 and Laravel 12. **Not run against a real provider**: every test
+## [0.1.0] - 2026-12-17
+
+The first version, on `organiseyou/llm-gateway` ^0.2 and Laravel 12. The `mistral` and `mistral-eu` entries set
+`single_tool_call: native`, as the library's copies do since 0.2.0. **Not run against a real provider**: every test
 uses Laravel's HTTP fake, Guzzle's mock handler or the library's fake transport.
 
 ### Added
@@ -28,3 +31,6 @@ uses Laravel's HTTP fake, Guzzle's mock handler or the library's fake transport.
 - `Validation\EntryRules`: validation rules from an entry's fields and address rule.
 - `Architecture\ProviderLeaks`: the scan an application runs to keep provider names, classes and wire words out of its
   code.
+
+[Unreleased]: https://github.com/OrganiseYou/llm-gateway-laravel/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/OrganiseYou/llm-gateway-laravel/releases/tag/v0.1.0
