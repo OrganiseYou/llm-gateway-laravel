@@ -19,8 +19,9 @@ uses which provider, its key, its limits and its prompts stay in your applicatio
 ## Status
 
 Version 0.1.0, on [Packagist](https://packagist.org/packages/organiseyou/llm-gateway-laravel), on
-`organiseyou/llm-gateway` ^0.2. **No entry has been run against a real provider**: every test uses Laravel's HTTP fake, Guzzle's mock handler or the library's fake transport, with fixtures the library wrote by hand from each
-provider's documentation. See [Live checks](#live-checks).
+`organiseyou/llm-gateway` ^0.2. **No entry has been run against a real provider**: every test uses Laravel's HTTP fake,
+Guzzle's mock handler or the library's fake transport, with fixtures the library wrote by hand from each provider's
+documentation. See [Live checks](#live-checks).
 
 ## Install
 
